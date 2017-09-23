@@ -17,7 +17,7 @@ Install the old Ruby 2.3.5 with openssl support (see [stackoverflow](https://sta
 
 ```
 $ rvm pkg install openssl
-$ rvm install 2.3.5 -with-openssl-dir=$HOME/.rvm/usr
+$ rvm install 2.3.5 --with-openssl-dir=$HOME/.rvm/usr
 ```
 
 Install bundle:
