@@ -46,21 +46,6 @@ Follow the installation:
 ```
 $ bundle exec rake db:create
 $ bundle exec rake db:schema:load
-```
-
-Currently you should have an error like this:
-
-```
-$ bundle exec rake db:schema:load
-rake aborted!
-ArgumentError: missing required option :name
-```
-
-See issue [116](https://github.com/mitre-cyber-academy/registration-app/issues/116) (currently unsolved).
-
-Follow the installation:
-
-```
 $ bundle exec rake db:seed
 $ bundle exec rails s
 ```
