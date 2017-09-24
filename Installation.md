@@ -9,7 +9,7 @@
 + Run `bundle exec rake db:seed`
 + Run `bundle exec rails s`
 + Open the webpage shown in your terminal from the last command in your browser.
-+ Login to the registration app `http://localhost:3000/admin` as email: `rbclark@mitre.org`, password: `changeme` and change the password.
++ Login to the registration app `http://localhost:3000/admin` as email: `root@root.com`, password: `ChangeMe123` or email: `ctf@mitre.org`, password: `Test123456` and change the password.
 
 ## With RVM on ArchLinux
 
