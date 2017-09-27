@@ -1,5 +1,7 @@
 ## General
 
+Those steps are for deploying development and test.
+
 + Install ruby.
 + In your terminal run `gem install bundle`
 + Run `bundle install`
@@ -10,6 +12,8 @@
 + Run `bundle exec rails s`
 + Open the webpage shown in your terminal from the last command in your browser.
 + Login to the registration app `http://localhost:3000/admin` as email: `root@root.com`, password: `ChangeMe123` or email: `ctf@mitre.org`, password: `Test123456` and change the password.
+
+For production you will need to see [Configuration](https://github.com/mitre-cyber-academy/ctf-scoreboard/wiki/Configuration).
 
 ## With RVM on ArchLinux
 
