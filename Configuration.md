@@ -14,7 +14,7 @@ Production:
 + `RAILS_LOG_TO_STDOUT` - More information: https://blog.heroku.com/container_ready_rails_5#stdout-logging
 + `SENDGRID_USERNAME` - Used for https://elements.heroku.com/addons/sendgrid
 + `SENDGRID_PASSWORD` - Used for https://elements.heroku.com/addons/sendgrid
-+ `APP_URL` - Used in order to provide return 
++ `APP_URL` - Used in order to properly generate email links in mailers.
 
 Secret:
 
