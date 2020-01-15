@@ -23,3 +23,7 @@ Secret:
 Sentry:
 
 + `SENTRY_DSN` - https://elements.heroku.com/addons/sentry
+
+## Game
+
+Coming soon!
