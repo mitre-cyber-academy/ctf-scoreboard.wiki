@@ -26,4 +26,22 @@ Sentry:
 
 ## Game
 
-Coming soon!
+Title:
+Start:
+Stop:
+Description:
+Terms of service:
+Disable flags an hour graph:
+Organization:
+Contact url:
+Footer:
+Team size:
+Do not reply email:
+Contact email:
+Open source url:
+Prizes available:
+Recruitment text
+Enable completion certificates:
+Completion certificate template:
+Terms and conditions
+Type:
