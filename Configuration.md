@@ -26,13 +26,17 @@ Sentry:
 
 ## Game
 
-Title:
+The Game is a singleton object within the application. Everything the application does depends on a Game being created. 
 
-Start:
+The game has several configuration options that are required (**bold**) and optional. When setting up your game, please refer to the below explanations to pick appropriate values.
 
-Stop:
+**Title:** The title of the game. The title of the game is intended to be the title of your event. The title of the game will appear in automated emails sent to competitors, on the navbar of the application. Example: Cyber Challenge 20XX. 
 
-Description:
+**Start:** When the game will "open". This is the beginning of the competition and when competitors will be able view challenge descriptions and to submit flags.
+
+**Stop:** When the game will "close". This is the end of the competition and when competitors will be unable to view challenge descriptions and submit flags.
+
+Description: 
 
 Terms of service:
 
