@@ -30,7 +30,7 @@ The Game is a singleton object within the application. Everything the applicatio
 
 The game has several configuration options that are required (**bold**) and optional. When setting up your game, please refer to the below explanations to pick appropriate values.
 
-**Title:** The title of the game. The title of the game is intended to be the title of your event. The title of the game will appear in automated emails sent to competitors, on the application's index page, on the navbar of the application. Example: Cyber Challenge 20XX. 
+**Title:** The title of the game. The title of the game is intended to be the title of your event. The title of the game will appear in automated emails sent to competitors, on the application's index page, on the navbar of the application.
 
 **Start:** When the game will "open". This is the beginning of the competition and when competitors will be able view challenge descriptions and to submit flags.
 
@@ -40,15 +40,15 @@ The game has several configuration options that are required (**bold**) and opti
 
 Terms of service:
 
-Disable flags an hour graph:
+Disable flags an hour graph: Turns off graphics and graphs on the game's summary page and team summary page. Defaults to false (i.e. Graphs on).
 
-Organization:
+Organization: The organization that is hosting the CTF. Separate from the title of the game. If you set this variable it is recommended to NOT include your organization name in the Game's title. The organization name will appear in the application's automated emails and the navbar.
 
 Contact url:
 
-Footer:
+Footer: Sets additional plaintext in the footer of the application to the left of the links to Terms of Service and Terms and Conditions. Could be used for a copyright notice or link to organization website.
 
-Team size:
+Team size: Sets the maximum number of users per team for the Game. Defaults to five users per team.
 
 **Do not reply email:** An email address, which will be used as the 'from' address when the application sends automated emails.
 
@@ -56,9 +56,9 @@ Team size:
 
 Open source url:
 
-Prizes available:
+Prizes available: Select this option if the competition intends to award prizes for the top team. This enables automated emails to collect participant information. When settings this option it is a good idea to consider utilizing the "Terms and conditions" text field to display giveaway legalese.  Defaults to false (i.e. prizes not available).
 
-Recruitment text
+Recruitment text:
 
 Enable completion certificates:
 
