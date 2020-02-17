@@ -60,9 +60,9 @@ Prizes available: Select this option if the competition intends to award prizes 
 
 Recruitment text:
 
-Enable completion certificates:
+Enable completion certificates: Select this option of the competition should automatically send out certificates for completion. The completion certificate is send to all participants and essentially thanks them for participating and states their rank. Defaults to false (i.e. No certificates will be sent out).
 
-Completion certificate template:
+Completion certificate template: Use this option to upload a PDF for the background of the template.
 
 Terms and conditions:
 
