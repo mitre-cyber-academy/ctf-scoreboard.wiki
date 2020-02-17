@@ -1,9 +1,9 @@
-## General
+## Installing for Development
 
-Those steps are for deploying development and test.
+Those steps are for developing locally and running the test suite.
 
 + Install ruby.
-+ In your terminal run `gem install bundle`
++ In your terminal run `gem install bundler`
 + Run `bundle install`
 + Install postgres to your system (and create a role with your system username)
 + Run `bundle exec rake db:create`
@@ -11,7 +11,7 @@ Those steps are for deploying development and test.
 + Run `bundle exec rake db:create_admin`
 + Run `bundle exec rails s`
 + Open the webpage shown in your terminal from the last command in your browser.
-+ Login to the registration app `http://localhost:3000/admin` as email: `root@root.com`, password: `ChangeMe123` or email: `ctf@mitre.org`, password: `Test123456` and change the password.
++ Login to the registration app `http://localhost:3000` with the admin credentials you created on the previous steps.
 
 For production you will need to see [Configuration](https://github.com/mitre-cyber-academy/ctf-scoreboard/wiki/Configuration).
 
