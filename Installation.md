@@ -8,7 +8,7 @@ Those steps are for deploying development and test.
 + Install postgres to your system (and create a role with your system username)
 + Run `bundle exec rake db:create`
 + Run `bundle exec rake db:schema:load`
-+ Run `bundle exec rake db:seed`
++ Run `bundle exec rake db:create_admin`
 + Run `bundle exec rails s`
 + Open the webpage shown in your terminal from the last command in your browser.
 + Login to the registration app `http://localhost:3000/admin` as email: `root@root.com`, password: `ChangeMe123` or email: `ctf@mitre.org`, password: `Test123456` and change the password.
