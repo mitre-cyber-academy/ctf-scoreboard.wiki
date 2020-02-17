@@ -38,7 +38,7 @@ The game has several configuration options that are required (**bold**) and opti
 
 **Description:** A description of the game that is visible on the application's index page. This variable is a free text box that supports Markdown formatting. The description should be used to provide participants introductory or logistical information.
 
-Terms of service:
+Terms of service: A markdown-formatable text field that should contain any terms of service for the participation in the competition or use of the application. A link to the terms is found in the footer.
 
 Disable flags an hour graph: Turns off graphics and graphs on the game's summary page and team summary page. Defaults to false (i.e. Graphs on).
 
@@ -62,8 +62,8 @@ Recruitment text: This is a markdown-formatable text field that is included in a
 
 Enable completion certificates: Select this option of the competition should automatically send out certificates for completion. The completion certificate is send to all participants and essentially thanks them for participating and states their rank. Defaults to false (i.e. No certificates will be sent out).
 
-Completion certificate template: Use this option to upload a PDF for the background of the template.
+Completion certificate template: Use this option to upload a PDF for the background of the template. See "Enable completion certificates" for more information.
 
-Terms and conditions:
+Terms and conditions: A markdown-formatable text field that should contain any terms and conditions for the prizes available for competition participants. A link to the terms is found in the footer.
 
 **Type:** The application configures itself differently based on what type of game is selected. Select the most appropriate. Available choices: "PointGame" or "PentestGame". PointGame: Is the traditional jeopardy style game where challenges are arranged under a category grouping. PentestGame: A unique game type designed for the penetration test of feature implementations. Scoring is based off a combination of attacking, defending, and implementing features.
