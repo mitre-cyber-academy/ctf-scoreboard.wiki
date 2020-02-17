@@ -1,4 +1,4 @@
-## Installing for Development
+## General Steps
 
 Those steps are for developing locally and running the test suite.
 
