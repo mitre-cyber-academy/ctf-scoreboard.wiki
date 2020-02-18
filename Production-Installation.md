@@ -19,12 +19,13 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Add your dokku server as a git remote on your local machine for the application
   + Clone the scoreboard locally using the clone button on the main page.
   + Add the remote by running `git remote add ctf-dokku dokku@<address>:ctf-scoreboard`
-+ Push the code to dokku in order to trigger a build, from within your local git copy: `git push ctf-dokku master`.
++ Push the code to dokku in order to create an initial copy of the project on your server, from within your local git copy: `git push ctf-dokku master`.
   + Note: If you would like to deploy a branch other than master to dokku you can run `git push ctf-dokku otherbranch:master`. 
 + The application is setup to automatically run migrations during a code push, however this causes problems during the initial deploy. In order to get a clean initial deployment, run the following commands on your Dokku 
   + Set the rails environment `dokku --app ctf-scoreboard run rails db:environment:set RAILS_ENV=production`
   + Drop and recreate the database by running `dokku --app ctf-scoreboard run rake db:drop db:create db:schema:load DISABLE_DATABASE_ENVIRONMENT_CHECK=1`
-+ Add a domain to access your application by running `dokku --app ctf-scoreboard domains:add <yourdomain>.
++ Push the code to dokku again using either `git push ctf-dokku master` or `git push ctf-dokku otherbranch:master`. This time the build will pass and your application will be deployed.
++ Add a domain to access your application by running `dokku --app ctf-scoreboard domains:add <yourdomain>`.
 + Setup your certificates by either using LetsEncrypt or `dokku certs:generate ctf-scoreboard <yourdomain>`.
 + Your app should now be accessible in the browser. Browse to <yourdomain> in order to complete setup of your game and challenges.
 
