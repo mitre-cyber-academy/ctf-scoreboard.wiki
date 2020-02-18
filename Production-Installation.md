@@ -1,3 +1,5 @@
+**Note:** The most tested way of deploying the ctf-scoreboard is using Heroku, or if you want to use your own server then using https://github.com/dokku/dokku. Don't deploy this in production without a proper and secure reverse proxy.
+
 ## Dokku
 
 These steps are for production deployments using [Dokku](http://dokku.viewdocs.io/dokku/).
@@ -25,3 +27,18 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Add a domain to access your application by running `dokku --app ctf-scoreboard domains:add <yourdomain>.
 + Setup your certificates by either using LetsEncrypt or `dokku certs:generate ctf-scoreboard <yourdomain>`.
 + Your app should now be accessible in the browser. Browse to <yourdomain> in order to complete setup of your game and challenges.
+
+## Generic Deployment Instructions
+
++ Install ruby (using a ruby version manager like [rvm](https://rvm.io/) is recommended).
++ In your terminal run `gem install bundler`
++ Install postgres to your system (and create a role with your system username `sudo -u postgres -i` then `createuser --interactive`).
++ Setup Recaptcha. This can be done by getting a site key from [here](https://www.google.com/recaptcha/intro/) and then setting the `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` environment variables for the application. The steps for this will vary based on your hosting platform.
++ Run `bundle install` to install dependencies
++ Run `bundle exec rake db:create` to create the database
++ Run `bundle exec rake db:schema:load` to load the database schema
++ Run `bundle exec rake db:create_admin` to launch an interactive session to create an administrator
++ Run `bundle exec rails s -e production` to launch the server in production mode
++ Open the webpage shown in your terminal from the last command in your browser.
++ Login to the registration app `http://localhost:3000` as the admin user you created.
++ Access the administration panel at `http://localhost:3000/admin` to configure the application.
