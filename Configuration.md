@@ -24,6 +24,36 @@ Sentry:
 
 + `SENTRY_DSN` - https://elements.heroku.com/addons/sentry
 
+## Rake Setup Tasks
+
+### `bundle exec rake setup:all`
+
+This task will run all below tasks.
+
+### `bundle exec rake db:admin`
+
+* This task will walk you through creating an administrator in the database. 
+* It is recommended that you run this task to easily create an administrator account and proceed to the Game configuration. 
+* This task can be run more than once to create multiple administrator accounts.
+
+### `bundle exec rake email:configure`
+
+* This task will walk you through configuring `ActionMailer::Base` SMTP settings. 
+* See https://api.rubyonrails.org/classes/ActionMailer/Base.html and search for smtp_settings to see a full explanation of the configuration this task is asking for. 
+* This task requires that the Rails server be restarted for any settings to apply. 
+* This task can be run again to overwrite the configuration.
+
+If you do not wish to use this task because you are hosting in Heroku or similar, you can set the appropriate environment variables found in the Environment section above.
+
+### `bundle exec rake recaptcha:configure`
+
+* This task will walk you through configuring reCAPTCHA. 
+* You will need to have a reCAPTCHA site and secret key available. 
+* To disable reCAPTCHA functionality, set the `RECAPTCHA_DISABLE` environment variable. 
+* This task can be run again to overwrite this configuration.
+
+If you do not wish to use this task because you are hosting in Heroku or similar, you can set the appropriate environment variables found in the Environment section above.
+
 ## Game
 
 The Game is a singleton object within the application. Everything the application does depends on a Game being created. 
