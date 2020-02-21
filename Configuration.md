@@ -24,6 +24,27 @@ Sentry:
 
 + `SENTRY_DSN` - https://elements.heroku.com/addons/sentry
 
+reCAPTCHA:
+
++ `RECAPTCHA_SECRET_KEY`
++ `RECAPTCHA_SITE_KEY`
++ `RECAPTCHA_DISABLE`
+
+ActionMailer:
+
+https://api.rubyonrails.org/classes/ActionMailer/Base.html
+
++ `MAILER_DEFAULT_URL_OPTIONS_HOST`
++ `MAILER_ADDRESS`
++ `MAILER_PORT`
++ `MAILER_DOMAIN`
++ `MAILER_AUTHENTICATION`
++ `MAILER_TLS`
++ `MAILER_OPENSSL_VERIFY_MODEY`
++ `MAILER_ENABLE_STARTTLS_AUTO`
++ `MAILER_SMTP_SERVER_USERNAME`
++ `MAILER_SMTP_SERVER_PASSWORD`
+
 ## Rake Setup Tasks
 
 ### `bundle exec rake setup:all`
