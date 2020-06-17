@@ -118,6 +118,3 @@ Completion certificate template: Use this option to upload a PDF for the backgro
 Terms and conditions: A markdown-formatable text field that should contain any terms and conditions for the prizes available for competition participants. A link to the terms is found in the footer.
 
 **Type:** The application configures itself differently based on what type of game is selected. Select the most appropriate. Available choices: "PointGame" or "PentestGame". PointGame: Is the traditional jeopardy style game where challenges are arranged under a category grouping. PentestGame: A unique game type designed for the penetration test of feature implementations. Scoring is based off a combination of attacking, defending, and implementing features.
-
-## Arbitrary Pages
-If you would like to add an arbitrary page, you may do so by placing it in the ``app/views/arbitrary/`` folder. Anything you put in here will show up on your navigation bar at the top of every page
