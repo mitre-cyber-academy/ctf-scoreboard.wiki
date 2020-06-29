@@ -50,10 +50,10 @@ Follow the installation:
 ```
 $ bundle exec rake db:create
 $ bundle exec rake db:schema:load
-$ bundle exec rake db:seed
+$ bundle exec rake db:create_admin
 $ bundle exec rails s
 ```
 
 Open the webpage shown in your terminal from the last command in your browser.
 
-Login to the registration app `http://localhost:3000/admin` as email: `root@root.com`, password: `ChangeMe123` or email: `ctf@mitre.org`, password: `Test123456` and change the password.
+Login to the registration app `http://localhost:3000/admin` and input the credentials you created during the setup process.
