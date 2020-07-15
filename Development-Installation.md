@@ -15,23 +15,22 @@ Those steps are for developing locally and running the test suite.
 
 For production you will need to see [Configuration](https://github.com/mitre-cyber-academy/ctf-scoreboard/wiki/Configuration).
 
-## With RVM on ArchLinux
+## With [RVM](https://rvm.io/) on ArchLinux
 
-Install the old Ruby 2.3.5 with openssl support (see [stackoverflow](https://stackoverflow.com/questions/15511943/troubles-with-rvm-and-openssl/46378301#46378301) and [archlinux wiki](https://wiki.archlinux.org/index.php/RVM#RVM_uses_wrong_OpenSSL_version)):
+Install Ruby:
 
 ```
-$ rvm pkg install openssl
-$ rvm install 2.3.5 --with-openssl-dir=$HOME/.rvm/usr
+$ rvm install `cat .ruby-version`
 ```
 
-Install bundle:
+Install Bundler:
 
 ```
 $ gem install bundle
 $ bundle install
 ```
 
-Now install PostgreSQL (see [archlinux wiki](https://wiki.archlinux.org/index.php/PostgreSQL)):
+Install PostgreSQL (see [archlinux wiki](https://wiki.archlinux.org/index.php/PostgreSQL)):
 
 ```
 $ sudo pacman -Syu
