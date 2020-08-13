@@ -1,5 +1,16 @@
+
 **Note:** The most tested way of deploying the ctf-scoreboard is using Heroku, or if you want to use your own server then using https://github.com/dokku/dokku. Don't deploy this in production without a proper and secure reverse proxy.
 
+## Docker
+These steps are for production deployments using [docker-compose](https://docs.docker.com/compose/).
+### Prerequisites
++ If you have not already, follow the steps to install [docker-compose](https://docs.docker.com/compose/install/).
+
+### Installation
++ Generate credentials: ``./setup-docker-secrets.sh``
++ Run scoreboard database setup: ``sudo docker-compose run web bash ./setup.sh --setupdb --production``
++ Edit your nginx config and set your server's hostname in ``default.conf``
++ Start the container: ``sudo docker-compose up -d``
 ## Dokku
 
 These steps are for production deployments using [Dokku](http://dokku.viewdocs.io/dokku/).
@@ -9,6 +20,7 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + If you have not already installed Dokku, follow the steps to [install Dokku](http://dokku.viewdocs.io/dokku/getting-started/installation/).
 + Ensure you have the Dokku [Postgres](https://github.com/dokku/dokku-postgres) plugin installed
 + Ensure you either have the [LetsEncrypt](https://github.com/dokku/dokku-letsencrypt) plugin installed or [manual management](http://dokku.viewdocs.io/dokku/configuration/ssl) of your SSL certificates. The app will not work without some sort of SSL certificate generated.
+
 
 ### Installation
 
