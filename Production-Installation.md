@@ -9,7 +9,8 @@ These steps are for production deployments using [docker-compose](https://docs.d
 ### Installation
 + Generate credentials: ``./setup-docker-secrets.sh``
 + Run scoreboard database setup: ``docker-compose run web rails db:initial_setup``
-+ Configure appropriate [Environment Variables](#Environment-Configuration) for your environment
++ Add appropriate [Application Environment Variables](#Environment-Configuration) in your `.env-prod` file for your environment
++ Add `NGINX_HOST=your-scoreboard-domain.com` to the `.env` file for your environment
 + Start the container: ``docker-compose up -d``
 ## Dokku
 
