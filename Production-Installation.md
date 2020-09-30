@@ -8,9 +8,9 @@ These steps are for production deployments using [docker-compose](https://docs.d
 
 ### Installation
 + Generate credentials: ``./setup-docker-secrets.sh``
-+ Run scoreboard database setup: ``sudo docker-compose run web bash ./setup.sh --setupdb --production``
-+ Edit your nginx config and set your server's hostname in ``default.conf``
-+ Start the container: ``sudo docker-compose up -d``
++ Run scoreboard database setup: ``docker-compose run web rails db:initial_setup``
++ Configure appropriate [Environment Variables](#Environment-Configuration) for your environment
++ Start the container: ``docker-compose up -d``
 ## Dokku
 
 These steps are for production deployments using [Dokku](http://dokku.viewdocs.io/dokku/).
@@ -55,3 +55,22 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Open the webpage shown in your terminal from the last command in your browser.
 + Login to the registration app `http://localhost:3000` as the admin user you created.
 + Access the administration panel at `http://localhost:3000/admin` to configure the application.
+
+## Environment Configuration
+
+### Configure SMTP:
+* **enabled:** `(ENV: SCOREBOARD_ENABLE_SMTP)`
+* **settings:**
+    * **address:** Allows for a remote mail server `(ENV: SCOREBOARD_SMTP_ADDRESS)`
+    * **port:** Port for your mail server to run off of `(ENV: SCOREBOARD_SMTP_PORT)`
+    * **domain:** For specification of a HELO domain `(ENV: SCOREBOARD_SMTP_DOMAIN)`
+    * **authentication:** For specification of authentication type if the mail server requires it `(ENV: SCOREBOARD_SMTP_AUTHENTICATION)`
+    * **tls:** Enables SMTP to connect with SMTP/TLS `(ENV: SCOREBOARD_SMTP_TLS)`
+    * **openssl_verify_mode:** For specifying how OpenSSL checks certificates `(ENV: SCOREBOARD_SMTP_OPENSSL_VERIFY_MODE)`
+    * **enable_starttls_auto:** Checks if SMTP has STARTTLS enabled and starts to use it `(ENV: SCOREBOARD_SMTP_ENABLE_STARTTLS_AUTO)`
+    * **user_name:** For mail server authentication `(ENV: SCOREBOARD_SMTP_SERVER_USERNAME)`
+    * **password:** For mail server authentication `(ENV: SCOREBOARD_SMTP_SERVER_PASSWORD)`
+
+### Configure Local Login
+* **email_confirmation:** Turns on email confirmation for local registration. `(ENV: SCOREBOARD_ENABLE_EMAIL_CONFIRMATION)(default: false)`
+
