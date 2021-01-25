@@ -42,6 +42,28 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Setup your certificates by either using LetsEncrypt or `dokku certs:generate ctf-scoreboard <yourdomain>`.
 + Your app should now be accessible in the browser. Browse to <yourdomain> in order to complete setup of your game and challenges.
 
+### Troubleshooting
+
+#### Unable to access the Scoreboard
+
+If you are unable to access the scoreboard after deploying with Dokku, it is worthwhile to check the port mappings by running `dokku proxy:ports ectf-scoreboard`. The output of this command should at least show port 80 and 443 mapped to the container as follows:
+
+```
+-----> Port mappings for ctf-scoreboard
+    -----> scheme  host port  container port
+    http           3000       3000
+    http           80         3000
+    https          443        3000
+```
+
+If this is not the case, try running the following commands:
+
+```
+dokku proxy:ports-clear ctf-scoreboard
+dokku proxy:ports-add ctf-scoreboard http:80:3000
+dokku proxy:ports-add ctf-scoreboard https:443:3000
+```
+
 ## Generic Deployment Instructions
 
 + Install ruby (using a ruby version manager like [rvm](https://rvm.io/) is recommended).
