@@ -177,8 +177,8 @@ Finally, run the commands
 
   rails 'ectf:initialize_game[/path/to/settings.json]'
   rails 'ectf:setup_teams[/path/to/teams.json]' > /path/to/output.teams.json
-  rails 'ectf:setup_design_phase[/path/to/design_phase_flags.json]'
-  rails 'ectf:setup_attack_phase[/path/to/settings.json, /path/to/flags.json]'
+  rails 'ectf:setup_design_phase[/path/to/design_phase_challenges.json]'
+  rails 'ectf:setup_attack_phase[/path/to/settings.json, /path/to/challenges.json]'
 
 Adding Teams to the Attack Phase
 --------------------------------
