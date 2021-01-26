@@ -185,6 +185,7 @@ Adding Teams to the Attack Phase
 When it is time to add a team to the Attack Phase, simply run the following command with the appropriate values (note that the date must be in UTC!) (also note: do not quote the parameter strings here, just separate them by commas!):
 
 .. code-block:: bash
+
   rails 'ectf:add_team_to_attack_phase[<team display name>, <date string, example: 2020-06-19 00:28:00>] > /path/to/teamname.json
 
 Running Arbitrary SQL Commands
