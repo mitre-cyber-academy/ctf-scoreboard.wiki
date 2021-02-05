@@ -28,6 +28,7 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Create a new application on your dokku server: `dokku apps:create ctf-scoreboard`
 + Create a new postgres database on your dokku server: `dokku postgres:create scoreboard-db`
 + Link the database to the application on your dokku server: `dokku postgres:link scoreboard-db ctf-scoreboard`
++ Set the application to use the Heroku Ruby buildpack (since this repository has a Dockerfile it tries to default to building off the Dockerfile, however the Heroku Ruby buildpack provides a smoother experience): `dokku config:set ectf-scoreboard BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-ruby.git#v142`
 + (Optional) Setup the proxy for your application: `dokku --app ctf-scoreboard config:set HTTP_PROXY=http://<proxy-server>`, `dokku --app ctf-scoreboard config:set HTTPS_PROXY=http://<proxy-server>`
 + Add your dokku server as a git remote on your local machine for the application
   + Clone the scoreboard locally using the clone button on the main page.
@@ -49,20 +50,30 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 If you are unable to access the scoreboard after deploying with Dokku, it is worthwhile to check the port mappings by running `dokku proxy:ports ectf-scoreboard`. The output of this command should at least show port 80 and 443 mapped to the container as follows:
 
 ```
------> Port mappings for ctf-scoreboard
+-----> Port mappings for ectf-scoreboard
     -----> scheme  host port  container port
-    http           3000       3000
-    http           80         3000
-    https          443        3000
+    http           80         5000
+    https          443        5000
 ```
 
 If this is not the case, try running the following commands:
 
 ```
 dokku proxy:ports-clear ctf-scoreboard
-dokku proxy:ports-add ctf-scoreboard http:80:3000
-dokku proxy:ports-add ctf-scoreboard https:443:3000
+dokku proxy:ports-add ctf-scoreboard http:80:5000
+dokku proxy:ports-add ctf-scoreboard https:443:5000
 ```
+
+#### Clearing the incorrect Buildpack
+
+If you deployed without setting the Ruby Buildpack originally, you may run into some errors involving the environment variables set by the Docker build. You can verify this by running `dokku config:show ectf-scoreboard`. Check for the following lines:
+
+```
+DOKKU_DOCKERFILE_PORTS:  3000
+DOKKU_PROXY_PORT_MAP:    http:3000:3000
+```
+
+If they exist, run `dokku config:unset ectf-scoreboard DOKKU_DOCKERFILE_PORTS DOKKU_PROXY_PORT_MAP` which will reset the bad port mappings and restart the application.
 
 ## Generic Deployment Instructions
 
