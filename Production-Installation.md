@@ -28,7 +28,7 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 + Create a new application on your dokku server: `dokku apps:create ctf-scoreboard`
 + Create a new postgres database on your dokku server: `dokku postgres:create scoreboard-db`
 + Link the database to the application on your dokku server: `dokku postgres:link scoreboard-db ctf-scoreboard`
-+ Set the application to use the Heroku Ruby buildpack (since this repository has a Dockerfile it tries to default to building off the Dockerfile, however the Heroku Ruby buildpack provides a smoother experience): `dokku config:set ctf-scoreboard BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-ruby.git#v142`
++ Set the application to use the Heroku Ruby buildpack (since this repository has a Dockerfile it tries to default to building off the Dockerfile, however the Heroku Ruby buildpack provides a smoother experience): `dokku config:set ctf-scoreboard BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-ruby.git#v230`
 + (Optional) Setup the proxy for your application: `dokku --app ctf-scoreboard config:set HTTP_PROXY=http://<proxy-server>`, `dokku --app ctf-scoreboard config:set HTTPS_PROXY=http://<proxy-server>`
 + Add your dokku server as a git remote on your local machine for the application
   + Clone the scoreboard locally using the clone button on the main page.
