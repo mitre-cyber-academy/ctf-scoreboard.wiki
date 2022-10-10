@@ -47,10 +47,10 @@ These steps are for production deployments using [Dokku](http://dokku.viewdocs.i
 
 #### Unable to access the Scoreboard
 
-If you are unable to access the scoreboard after deploying with Dokku, it is worthwhile to check the port mappings by running `dokku proxy:ports ectf-scoreboard`. The output of this command should at least show port 80 and 443 mapped to the container as follows:
+If you are unable to access the scoreboard after deploying with Dokku, it is worthwhile to check the port mappings by running `dokku proxy:ports ctf-scoreboard`. The output of this command should at least show port 80 and 443 mapped to the container as follows:
 
 ```
------> Port mappings for ectf-scoreboard
+-----> Port mappings for ctf-scoreboard
     -----> scheme  host port  container port
     http           80         5000
     https          443        5000
@@ -66,14 +66,14 @@ dokku proxy:ports-add ctf-scoreboard https:443:5000
 
 #### Clearing the incorrect Buildpack
 
-If you deployed without setting the Ruby Buildpack originally, you may run into some errors involving the environment variables set by the Docker build. You can verify this by running `dokku config:show ectf-scoreboard`. Check for the following lines:
+If you deployed without setting the Ruby Buildpack originally, you may run into some errors involving the environment variables set by the Docker build. You can verify this by running `dokku config:show ctf-scoreboard`. Check for the following lines:
 
 ```
 DOKKU_DOCKERFILE_PORTS:  3000
 DOKKU_PROXY_PORT_MAP:    http:3000:3000
 ```
 
-If they exist, run `dokku config:unset ectf-scoreboard DOKKU_DOCKERFILE_PORTS DOKKU_PROXY_PORT_MAP` which will reset the bad port mappings and restart the application.
+If they exist, run `dokku config:unset ctf-scoreboard DOKKU_DOCKERFILE_PORTS DOKKU_PROXY_PORT_MAP` which will reset the bad port mappings and restart the application.
 
 ## Generic Deployment Instructions
 
